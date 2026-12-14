@@ -103,3 +103,5 @@ e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.
 const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 document.getElementById('course-search').addEventListener('input',e=>{const q=normalize(e.target.value.trim());let count=0;document.querySelectorAll('.course-card').forEach(card=>{card.hidden=!normalize(card.dataset.title).includes(q);if(!card.hidden)count++});document.querySelectorAll('.course-group').forEach(group=>group.hidden=!group.querySelector('.course-card:not([hidden])'));document.getElementById('search-status').textContent=q?(count?count+' قوائم مطابقة للبحث':'مفيش نتائج. جرّب اسم آلة أو موضوع تاني.') :''});
 </script></body></html>
+
+<!-- deploy-2026-12-14 -->
